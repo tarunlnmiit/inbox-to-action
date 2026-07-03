@@ -49,6 +49,30 @@ This tool **cannot send email**. It requests only the Gmail `readonly` + `compos
 scopes; there is no `send` scope and no send API call anywhere in the codebase
 (enforced by a test). Replies are saved as **Gmail drafts** for you to review and send.
 
+Email bodies flow into the LLM prompt, so a hostile email could try to steer its own
+classification or a drafted reply (prompt injection). Because every draft is saved for
+**human review** and nothing is ever sent automatically, the worst case is a draft you
+choose not to send. See [SECURITY.md](SECURITY.md).
+
+## 🌐 What leaves your machine
+
+`inbox-to-action` reads your email. **Where your email content goes for classification
+depends on the LLM provider you pick** — and the **default (`openrouter`) is a cloud
+provider**, so an out-of-the-box run sends your subjects + bodies to a third party.
+
+| `PROVIDER=` | Email content goes to | Key |
+|---|---|---|
+| `ollama` | **Nowhere — fully local** 🔒 | none |
+| `claude` / `host` | Your existing Claude Code / Anthropic session (keyless) | none |
+| `openrouter` **(default)** · `openai` · `nim` · `anthropic` | **Third-party cloud** ☁️ | API key |
+
+**Want privacy?** Use `ollama` (local) or `claude` (keyless) so nothing is transmitted
+to a third party. `--telegram` / `--todoist` also push subjects/tasks off-box (opt-in).
+Full breakdown → **[PRIVACY.md](PRIVACY.md)**.
+
+> Note: `triage-report.md` and `tasks.md` are written to your working directory and
+> contain private email content. If you run inside a git repo, add them to `.gitignore`.
+
 ## What it does
 
 1. **Fetches** unread email from Gmail (last 24h by default).
@@ -255,13 +279,16 @@ Quick override without a file: `TRIAGE_INSTRUCTIONS="treat job alerts as action_
 ## Tests
 
 ```bash
-pytest --cov=.        # 100+ tests, 90%+ coverage, incl. the never-send security test
+pytest --cov=.        # 100+ tests, ~89% coverage, incl. the never-send security test
 ```
 
 ## Docs
 
 - **[docs/](docs/README.md)** — full guides with screenshots: install, every LLM provider, Gmail OAuth, multi-account, integrations, MCP & Skill, config, troubleshooting, testing checklist.
 - [SETUP.md](SETUP.md) — 5-minute quickstart.
+- [PRIVACY.md](PRIVACY.md) — what leaves your machine, per provider.
+- [SECURITY.md](SECURITY.md) — never-send invariant + vulnerability disclosure.
+- [CHANGELOG.md](CHANGELOG.md) — version history.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — dev setup + the never-send rule.
 - [CLAUDE.md](CLAUDE.md) — project map for Claude Code.
 
