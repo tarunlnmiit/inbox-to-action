@@ -4,6 +4,16 @@ All notable changes to `inbox-to-action` are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/); this project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.9] — 2026-07-03
+
+### Added
+- `skills/verify-package-install/SKILL.md` — a publish-verify checklist (fresh
+  `dist/`, throwaway venv, wheel/PyPI smoke tests, `[mcp]` extra, twine preflight)
+  that re-verifies the never-send invariant (`tests/test_gmail.py`) on every release.
+
+### Fixed
+- `server.json` version fields brought up to date (were lagging at `0.2.7`).
+
 ## [0.2.8] — 2026-07-03
 
 ### Added
