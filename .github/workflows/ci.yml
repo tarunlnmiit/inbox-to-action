@@ -27,8 +27,29 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e '.[dev,mcp]'
 
+      - name: Lint (ruff)
+        run: ruff check inbox_to_action/
+
+      - name: Type check (mypy)
+        run: mypy
+
       - name: Run tests
+        # --cov-fail-under gate (85%) is configured in pyproject [tool.coverage.report].
         run: pytest --cov=. --cov-report=term-missing
+
+  # Secret scan: prove no credential ever lands in a PR or in history.
+  # .env / config.json / client_secret / tokens are gitignored, but a public repo
+  # should verify, not assume.
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   # Publish to PyPI on a version tag (e.g. v0.2.0), after tests pass.
   # OFF by default: this repo publishes via `twine` (project-scoped token in

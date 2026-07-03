@@ -194,7 +194,7 @@ def auth(
         typer.secho(f"Authorizing {acc.label} ({acc.kind})…", fg=typer.colors.CYAN)
         try:
             if acc.kind == "gmail" and client_secrets:
-                acc._client_secret = client_secrets  # honor explicit override
+                setattr(acc, "_client_secret", client_secrets)  # honor explicit override
             acc.authorize()
         except Exception as e:  # noqa: BLE001
             typer.secho(f"Auth failed for {acc.label}: {e}", fg=typer.colors.RED)

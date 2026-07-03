@@ -19,7 +19,7 @@ import subprocess
 from typing import Any, Optional
 
 # OpenAI-compatible provider config: base_url + which env var holds the key.
-_OPENAI_COMPAT = {
+_OPENAI_COMPAT: dict[str, dict[str, Any]] = {
     "openrouter": {
         "base_url": "https://openrouter.ai/api/v1",
         "key_env": "OPENROUTER_API_KEY",
