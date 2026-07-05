@@ -10,6 +10,9 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Codecov tokenless upload via OIDC
     strategy:
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
@@ -35,7 +38,16 @@ jobs:
 
       - name: Run tests
         # --cov-fail-under gate (85%) is configured in pyproject [tool.coverage.report].
-        run: pytest --cov=. --cov-report=term-missing
+        run: pytest --cov=. --cov-report=term-missing --cov-report=xml
+
+      # One upload per run is enough for the badge; never fails the build.
+      - name: Upload coverage to Codecov
+        if: matrix.python-version == '3.12'
+        uses: codecov/codecov-action@v5
+        with:
+          files: coverage.xml
+          use_oidc: true
+          fail_ci_if_error: false
 
   # Secret scan: prove no credential ever lands in a PR or in history.
   # .env / config.json / client_secret / tokens are gitignored, but a public repo
