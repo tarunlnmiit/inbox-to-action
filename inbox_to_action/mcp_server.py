@@ -16,8 +16,11 @@ from __future__ import annotations
 import json
 from dataclasses import asdict
 from pathlib import Path
+from typing import Annotated
 
 from mcp.server.fastmcp import FastMCP
+from mcp.types import ToolAnnotations
+from pydantic import Field
 
 from inbox_to_action.models import Task
 from inbox_to_action.tools import gmail
@@ -26,8 +29,24 @@ from inbox_to_action.tools import tasks as tasks_tool
 mcp = FastMCP("inbox-to-action")
 
 
-@mcp.tool()
-def fetch_emails(since: str = "24h", mock: bool = True) -> str:
+@mcp.tool(
+    annotations=ToolAnnotations(
+        title="Fetch unread emails",
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=True,
+    )
+)
+def fetch_emails(
+    since: Annotated[
+        str, Field(description="Look-back window for unread mail, e.g. '24h' or '3d'.")
+    ] = "24h",
+    mock: Annotated[
+        bool,
+        Field(description="If true, return the bundled sample inbox instead of real Gmail."),
+    ] = True,
+) -> str:
     """Fetch unread emails (JSON list). Use mock=True for the fixture demo.
 
     Returns a JSON array of {id, sender, subject, body, thread_id, received}.
@@ -38,15 +57,44 @@ def fetch_emails(since: str = "24h", mock: bool = True) -> str:
     return json.dumps([asdict(e) for e in emails], indent=2)
 
 
-@mcp.tool()
-def save_gmail_draft(to: str, subject: str, body: str, thread_id: str = "") -> str:
+@mcp.tool(
+    annotations=ToolAnnotations(
+        title="Save Gmail draft (never sends)",
+        readOnlyHint=False,
+        destructiveHint=False,
+        idempotentHint=False,
+        openWorldHint=True,
+    )
+)
+def save_gmail_draft(
+    to: Annotated[str, Field(description="Recipient email address.")],
+    subject: Annotated[str, Field(description="Draft subject line.")],
+    body: Annotated[str, Field(description="Plain-text draft body.")],
+    thread_id: Annotated[
+        str, Field(description="Gmail thread id to attach the draft to (empty = new thread).")
+    ] = "",
+) -> str:
     """Save a reply as a Gmail DRAFT (never sends). Returns the draft id."""
     draft_id = gmail.create_draft(to, subject, body, thread_id=thread_id)
     return f"Saved draft {draft_id} to {to}"
 
 
-@mcp.tool()
-def append_tasks(items: list[dict], path: str = "tasks.md") -> str:
+@mcp.tool(
+    annotations=ToolAnnotations(
+        title="Append tasks to tasks.md",
+        readOnlyHint=False,
+        destructiveHint=False,
+        idempotentHint=False,
+        openWorldHint=False,
+    )
+)
+def append_tasks(
+    items: Annotated[
+        list[dict],
+        Field(description="Tasks to append; each item is {text, deadline?}."),
+    ],
+    path: Annotated[str, Field(description="Target markdown file.")] = "tasks.md",
+) -> str:
     """Append tasks to tasks.md. Each item: {text, deadline?}."""
     task_objs = [
         Task(text=i["text"], deadline=i.get("deadline")) for i in items if i.get("text")
@@ -55,9 +103,20 @@ def append_tasks(items: list[dict], path: str = "tasks.md") -> str:
     return f"Wrote {len(task_objs)} task(s) to {out}"
 
 
-@mcp.tool()
-def write_report(markdown: str, path: str = "triage-report.md") -> str:
-    """Write the final triage report markdown to disk."""
+@mcp.tool(
+    annotations=ToolAnnotations(
+        title="Write triage report",
+        readOnlyHint=False,
+        destructiveHint=True,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
+def write_report(
+    markdown: Annotated[str, Field(description="Full report content in markdown.")],
+    path: Annotated[str, Field(description="Output file path.")] = "triage-report.md",
+) -> str:
+    """Write the final triage report markdown to disk (overwrites any previous report)."""
     Path(path).write_text(markdown, encoding="utf-8")
     return f"Wrote report to {path}"
 
