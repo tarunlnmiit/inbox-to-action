@@ -9,10 +9,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/tarunlnmiit/inbox-to-action?style=social)](https://github.com/tarunlnmiit/inbox-to-action)
 
-Published on [PyPI](https://pypi.org/project/inbox-to-action/) and listed on
-[Glama](https://glama.ai/mcp/servers/tarunlnmiit/inbox-to-action). MCP-registry manifests
-(`server.json` for the [Official MCP Registry](https://registry.modelcontextprotocol.io),
-`smithery.yaml` for [Smithery](https://smithery.ai), `glama.json` for Glama) ship in the repo.
+Published on [PyPI](https://pypi.org/project/inbox-to-action/) and listed on the
+[Official MCP Registry](https://registry.modelcontextprotocol.io) (`io.github.tarunlnmiit/inbox-to-action`)
+and [Glama](https://glama.ai/mcp/servers/tarunlnmiit/inbox-to-action) (deployable release,
+Quality A). Registry manifests (`server.json`, `glama.json`, `smithery.yaml`) ship in the repo.
 
 [![inbox-to-action MCP server](https://glama.ai/mcp/servers/tarunlnmiit/inbox-to-action/badges/card.svg)](https://glama.ai/mcp/servers/tarunlnmiit/inbox-to-action)
 
