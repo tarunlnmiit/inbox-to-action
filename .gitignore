@@ -38,3 +38,6 @@ coverage.xml
 *-plan*.md
 plans/
 inbox-to-action-claude-code-spec.md
+
+# Serena (local agent tooling state — machine-specific, regenerates itself)
+.serena/
