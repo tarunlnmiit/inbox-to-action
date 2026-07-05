@@ -10,9 +10,10 @@
 [![GitHub stars](https://img.shields.io/github/stars/tarunlnmiit/inbox-to-action?style=social)](https://github.com/tarunlnmiit/inbox-to-action)
 
 Published on [PyPI](https://pypi.org/project/inbox-to-action/) and listed on the
-[Official MCP Registry](https://registry.modelcontextprotocol.io) (`io.github.tarunlnmiit/inbox-to-action`)
-and [Glama](https://glama.ai/mcp/servers/tarunlnmiit/inbox-to-action) (deployable release,
-Quality A). Registry manifests (`server.json`, `glama.json`, `smithery.yaml`) ship in the repo.
+[Official MCP Registry](https://registry.modelcontextprotocol.io) (`io.github.tarunlnmiit/inbox-to-action`),
+[Glama](https://glama.ai/mcp/servers/tarunlnmiit/inbox-to-action) (deployable release, Quality A),
+and [Smithery](https://smithery.ai/servers/tarungupta-y12/inbox-to-action) (MCPB bundle).
+Registry manifests (`server.json`, `glama.json`) ship in the repo.
 
 [![inbox-to-action MCP server](https://glama.ai/mcp/servers/tarunlnmiit/inbox-to-action/badges/card.svg)](https://glama.ai/mcp/servers/tarunlnmiit/inbox-to-action)
 
