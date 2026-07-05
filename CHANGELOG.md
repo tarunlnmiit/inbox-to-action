@@ -4,6 +4,17 @@ All notable changes to `inbox-to-action` are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/); this project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.11] — 2026-07-05
+
+### Added
+- MCP tools now ship full metadata: per-tool `ToolAnnotations` (title, readOnly/
+  destructive/idempotent/openWorld hints), per-parameter descriptions via
+  `Annotated[..., Field(...)]`, and structured output schemas (FastMCP auto).
+  Improves registry quality scoring and host UX.
+
+### Changed
+- `mcp` extra now requires `mcp>=1.9` (ToolAnnotations support).
+
 ## [0.2.10] — 2026-07-05
 
 > Note: 0.2.9 was tagged on GitHub but never uploaded to PyPI; 0.2.10 supersedes it
