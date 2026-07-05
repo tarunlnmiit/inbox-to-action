@@ -9,10 +9,14 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/tarunlnmiit/inbox-to-action?style=social)](https://github.com/tarunlnmiit/inbox-to-action)
 
-Published on [PyPI](https://pypi.org/project/inbox-to-action/). MCP-registry manifests
+Published on [PyPI](https://pypi.org/project/inbox-to-action/) and listed on
+[Glama](https://glama.ai/mcp/servers/tarunlnmiit/inbox-to-action). MCP-registry manifests
 (`server.json` for the [Official MCP Registry](https://registry.modelcontextprotocol.io),
-`smithery.yaml` for [Smithery](https://smithery.ai), `glama.json` for [Glama](https://glama.ai))
-ship in the repo — registry listings are pending submission.
+`smithery.yaml` for [Smithery](https://smithery.ai), `glama.json` for Glama) ship in the repo.
+
+<a href="https://glama.ai/mcp/servers/tarunlnmiit/inbox-to-action">
+  <img src="https://glama.ai/mcp/servers/tarunlnmiit/inbox-to-action/badge" alt="inbox-to-action MCP server on Glama" width="380">
+</a>
 
 > One command. Your inbox triaged, summarized, drafted, and turned into tasks — in a single agentic pass.
 
