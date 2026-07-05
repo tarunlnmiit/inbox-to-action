@@ -14,9 +14,7 @@ Published on [PyPI](https://pypi.org/project/inbox-to-action/) and listed on
 (`server.json` for the [Official MCP Registry](https://registry.modelcontextprotocol.io),
 `smithery.yaml` for [Smithery](https://smithery.ai), `glama.json` for Glama) ship in the repo.
 
-<a href="https://glama.ai/mcp/servers/tarunlnmiit/inbox-to-action">
-  <img src="https://glama.ai/mcp/servers/tarunlnmiit/inbox-to-action/badge" alt="inbox-to-action MCP server on Glama" width="380">
-</a>
+[![inbox-to-action MCP server](https://glama.ai/mcp/servers/tarunlnmiit/inbox-to-action/badges/card.svg)](https://glama.ai/mcp/servers/tarunlnmiit/inbox-to-action)
 
 > One command. Your inbox triaged, summarized, drafted, and turned into tasks — in a single agentic pass.
 

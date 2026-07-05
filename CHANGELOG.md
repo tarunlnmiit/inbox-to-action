@@ -4,9 +4,15 @@ All notable changes to `inbox-to-action` are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/); this project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.10] — 2026-07-05
+
+> Note: 0.2.9 was tagged on GitHub but never uploaded to PyPI; 0.2.10 supersedes it
+> everywhere (PyPI, MCP registries).
 
 ### Added
+- Glama listing: live server page, deploy release (Docker build via uv venv), and the
+  official Glama server card in the README.
+- GitHub repo topics + custom social preview card for link unfurls.
 - PEP 561 `py.typed` marker — the package now advertises its inline type hints to
   downstream `mypy`/`pyright` users (plus `Typing :: Typed` and explicit
   Python 3.11/3.12/3.13 classifiers on PyPI).
