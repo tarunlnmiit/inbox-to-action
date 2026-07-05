@@ -4,6 +4,16 @@ All notable changes to `inbox-to-action` are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/); this project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- PEP 561 `py.typed` marker — the package now advertises its inline type hints to
+  downstream `mypy`/`pyright` users (plus `Typing :: Typed` and explicit
+  Python 3.11/3.12/3.13 classifiers on PyPI).
+- CI status badge in the README.
+- `.github/PULL_REQUEST_TEMPLATE.md` — checklist including the never-send invariant.
+- `.github/dependabot.yml` — weekly grouped pip updates + GitHub Actions updates.
+
 ## [0.2.9] — 2026-07-03
 
 ### Added
