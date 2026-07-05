@@ -3,6 +3,7 @@
 <!-- mcp-name: io.github.tarunlnmiit/inbox-to-action -->
 
 [![CI](https://github.com/tarunlnmiit/inbox-to-action/actions/workflows/ci.yml/badge.svg)](https://github.com/tarunlnmiit/inbox-to-action/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/tarunlnmiit/inbox-to-action/graph/badge.svg)](https://codecov.io/gh/tarunlnmiit/inbox-to-action)
 [![PyPI version](https://img.shields.io/pypi/v/inbox-to-action)](https://pypi.org/project/inbox-to-action/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)

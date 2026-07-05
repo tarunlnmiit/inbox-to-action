@@ -13,6 +13,8 @@ All notable changes to `inbox-to-action` are documented here. Format follows
 - CI status badge in the README.
 - `.github/PULL_REQUEST_TEMPLATE.md` — checklist including the never-send invariant.
 - `.github/dependabot.yml` — weekly grouped pip updates + GitHub Actions updates.
+- CI: coverage upload to Codecov (tokenless OIDC, non-blocking) + coverage badge
+  in the README.
 
 ## [0.2.9] — 2026-07-03
 
