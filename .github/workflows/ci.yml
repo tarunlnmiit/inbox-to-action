@@ -43,7 +43,7 @@ jobs:
       # One upload per run is enough for the badge; never fails the build.
       - name: Upload coverage to Codecov
         if: matrix.python-version == '3.12'
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         with:
           files: coverage.xml
           use_oidc: true
